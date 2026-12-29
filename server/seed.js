@@ -27,7 +27,8 @@ export const DEFAULT_CATEGORIES = [
     order: 1,
     goals: [
       { title: 'Fitness', description: 'Strength, cardio, or yoga sessions.', trackingType: 'habit', monthlyTarget: 20, unit: 'days' },
-      { title: 'Sleep', description: '7.5+ hours quality sleep.', trackingType: 'habit', monthlyTarget: 26, unit: 'days' },
+      { title: 'Wake up 4:30 AM', description: 'Daily wake-up at 4:30 AM sharp.', trackingType: 'habit', monthlyTarget: 26, unit: 'days' },
+      { title: 'Sleep by 12:00 AM', description: 'Asleep by 12:00 AM midnight.', trackingType: 'habit', monthlyTarget: 26, unit: 'days' },
       { title: 'Food', description: 'Clean home-cooked meals.', trackingType: 'habit', monthlyTarget: 25, unit: 'days' },
     ],
   },
