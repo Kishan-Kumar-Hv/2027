@@ -273,69 +273,69 @@ export default function App() {
   return (
     <div className="min-h-screen bg-canvas pb-12 text-ink">
       {/* Clean Top Navigation Header + Visible Equal-Size Month Chooser */}
-      <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="border-b border-line bg-white/95 backdrop-blur-md sm:sticky sm:top-0 sm:z-30">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           <button
             type="button"
             onClick={() => setActiveTab('year')}
-            className="flex items-center gap-2.5 text-left"
+            className="flex items-center gap-2 text-left sm:gap-2.5"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-ink font-display text-sm font-extrabold text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-ink font-display text-xs font-extrabold text-white sm:h-9 sm:w-9 sm:text-sm">
               27
             </div>
             <div className="leading-tight">
-              <div className="font-display text-sm font-extrabold tracking-tight text-ink">
+              <div className="font-display text-xs font-extrabold tracking-tight text-ink sm:text-sm">
                 2027 TRACKER
               </div>
-              <div className="text-[11px] text-muted">{user.name}</div>
+              <div className="text-[10px] text-muted sm:text-[11px]">{user.name}</div>
             </div>
           </button>
 
-          {/* Clean Centered Primary Switcher (Guide removed, 2027 Goals added!) */}
+          {/* Clean Centered Primary Switcher (full-width row 2 on mobile) */}
           <nav
             aria-label="Main sections"
-            className="inline-flex items-center gap-1 rounded-xl border border-line bg-canvas p-1"
+            className="order-3 grid w-full grid-cols-3 items-center gap-1 rounded-xl border border-line bg-canvas p-1 sm:order-none sm:inline-flex sm:w-auto"
           >
             <button
               type="button"
               onClick={() => setActiveTab('year')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition duration-200 ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition duration-200 sm:px-3.5 ${
                 activeTab === 'year'
                   ? 'bg-white text-ink shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
-              Year View
+              <span>Year View</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('overall')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition duration-200 ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition duration-200 sm:px-3.5 ${
                 activeTab === 'overall'
                   ? 'bg-white text-[#1F5E7A] shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
               <Flag className="h-3.5 w-3.5" />
-              2027 Goals
+              <span>2027 Goals</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('expenses')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold transition duration-200 ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition duration-200 sm:px-3.5 ${
                 activeTab === 'expenses'
                   ? 'bg-white text-[#286336] shadow-sm'
                   : 'text-muted hover:text-ink'
               }`}
             >
               <Wallet className="h-3.5 w-3.5" />
-              Expenses
+              <span>Expenses</span>
             </button>
           </nav>
 
           {/* Actions + User Logout */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={() => openCategoryModal(null)}
@@ -347,12 +347,12 @@ export default function App() {
             <button
               type="button"
               onClick={() => openGoalModal(null, null)}
-              className="inline-flex items-center gap-1 rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-white transition hover:bg-ink/90"
+              className="inline-flex items-center gap-1 rounded-xl bg-ink px-3 py-1.5 text-xs font-bold text-white transition hover:bg-ink/90 sm:px-3.5 sm:py-2"
             >
               <Plus className="h-3.5 w-3.5" />
               Goal
             </button>
-            <div className="ml-1 flex items-center gap-1.5 border-l border-line pl-2.5">
+            <div className="ml-0.5 flex items-center gap-1.5 border-l border-line pl-2 sm:ml-1 sm:pl-2.5">
               <span
                 title={user.email}
                 className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DCEEF2] text-[11px] font-extrabold text-[#184A63]"
@@ -373,8 +373,8 @@ export default function App() {
 
         {/* ALWAYS VISIBLE, EQUAL-SIZE 12-MONTH CHOOSER AT THE TOP */}
         <div className="border-t border-line bg-canvas/80">
-          <div className="mx-auto max-w-[1280px] px-4 py-2 sm:px-6">
-            <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-12">
+          <div className="mx-auto max-w-[1280px] px-3 py-2 sm:px-6">
+            <div className="grid grid-cols-6 gap-1 sm:grid-cols-12 sm:gap-1.5">
               {MONTH_SHORT.map((label, idx) => {
                 const m = idx + 1;
                 const isSelected = activeTab === m;
@@ -384,7 +384,7 @@ export default function App() {
                     type="button"
                     onClick={() => setActiveTab(m)}
                     title={`Open ${MONTH_NAMES[idx]} 2027`}
-                    className={`rounded-lg py-1.5 text-center text-xs font-bold transition duration-200 ${
+                    className={`rounded-lg py-1.5 text-center text-[11px] font-bold transition duration-200 sm:text-xs ${
                       isSelected
                         ? 'bg-ink text-white shadow-sm'
                         : 'border border-line bg-white text-ink/75 hover:border-ink/30 hover:text-ink'

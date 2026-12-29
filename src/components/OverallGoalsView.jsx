@@ -240,11 +240,11 @@ export default function OverallGoalsView({ data, loading, onRefresh }) {
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex w-full gap-2 sm:w-auto sm:flex-col">
               <button
                 type="button"
                 onClick={openCreate}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 text-xs font-bold text-white shadow-sm transition hover:bg-ink/90"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-4 text-xs font-bold text-white shadow-sm transition hover:bg-ink/90 sm:flex-none"
               >
                 {showForm && !editingGoalId ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                 {showForm && !editingGoalId ? 'Close' : 'New Goal'}
@@ -252,7 +252,7 @@ export default function OverallGoalsView({ data, loading, onRefresh }) {
               <button
                 type="button"
                 onClick={handleExportCsv}
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 text-xs font-bold text-ink transition hover:bg-canvas"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 text-xs font-bold text-ink transition hover:bg-canvas sm:h-9 sm:flex-none"
               >
                 <Download className="h-3.5 w-3.5" />
                 Export CSV

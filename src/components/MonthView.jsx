@@ -333,7 +333,7 @@ export default function MonthView({
                                   type="button"
                                   disabled={busy}
                                   onClick={() => handleToggleDay(goal._id, day)}
-                                  className={`tabular-nums flex h-8 w-8 items-center justify-center rounded-lg border text-xs font-semibold transition ${
+                                  className={`tabular-nums flex h-9 w-9 items-center justify-center rounded-lg border text-xs font-semibold transition sm:h-8 sm:w-8 ${
                                     checked
                                       ? 'border-transparent text-white shadow-sm'
                                       : 'border-line bg-canvas text-ink/70 hover:border-ink/30 hover:bg-white'
